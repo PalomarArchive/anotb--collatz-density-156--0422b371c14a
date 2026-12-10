@@ -10,8 +10,6 @@ of the odd $n<N$ reach $1$ within $\lfloor 10.46\log n\rfloor$ Collatz steps and
 
 Lau's chain needs a seed: an odd $M$ in a prescribed residue class modulo $3^{q_*}$, $q_*\approx 2^{162}$, that reaches the target in one backward Syracuse step. The size of the seed sets the tower exponent. We replace it by a seed $s$ backward steps away, with the exponents of the path in disjoint windows of length $2\cdot 3^\ell$. A Fourier covering argument on $\mathbb{Z}/3^n$ shows that every residue class is reached, once the sums of $e(a2^x/3^t)$ over a window are small at every conductor $t$ in the relevant range. Those bounds come from 145 levels of 3-adic van der Corput differencing, starting from the cancellation over a full period of $2$ modulo $3^t$. At $\ell=s=2^{155}$ the seed is below $2^{2^{2^{156}-2}}$, and the rest of Lau's chain, which is reused unchanged, gives the density.
 
-[Cinna Davis's manuscript](https://github.com/1337isnot1337/collatz/blob/4cb67ce4ef9c614cda1f5d560f67f852877a957f/research/lau-density-constants.md) states the same constant in its §7, with a written proof by a closely related argument: multi-step 3-adic seeds, independent blocks of length $2\cdot 3^\ell$ and Weyl differencing. The Lean proof uses its own differencing schedule. The manuscript also states much smaller constants by further methods ($1/2^{2^{2^{113}}}$ on Lau's chain in §10, and down to $1/2^{2^{2^{32}}}$ in its scorecard), as written proofs with exact-arithmetic replay scripts and no Lean proofs. To our knowledge this is the first Lean proof of a constant below $1/2^{2^{2^{163}}}$.
-
 ## Read the proof
 
 - [Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean): the three statements, Lau's definitions, `KorobovThm4Base2` and the proof entry point.
