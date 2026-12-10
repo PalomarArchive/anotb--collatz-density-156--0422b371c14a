@@ -85,7 +85,7 @@ automation:
     models:
     - claude-opus-5-5
     framework: Claude Code through T3 Code
-    tool_setup: Claude agents designed the multi-step seed construction and the van der Corput
+    tool_setup: Claude agents adapted the multi-step seed construction, designed the van der Corput
       schedule, wrote the Level library proofs, checked axioms, and prepared this registry package.
   - method: agent
     models:
@@ -130,5 +130,5 @@ alignment:
     note: Conditional on KorobovThm4Base2, a hypothesis of the theorem, not an axiom. Proved by
       CollatzPosDens.Level.DesignP.density_of_korobov.
 acknowledgements: Kenny Lau and Axiom Math for the theorem and its formalization; Cinna Davis for
-  the seed construction; N. M. Korobov's
-  exponential sum bound; Mathlib, Lean and Comparator developers.
+  the seed construction; N. M. Korobov's exponential sum bound; Mathlib, Lean and Comparator
+  developers.
