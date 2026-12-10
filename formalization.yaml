@@ -65,7 +65,9 @@ sources:
 related_formalizations:
 - id: https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42
   relationship: builds-on
-  note: Palomar entry PALOMAR-2026-10-15-000013. Reuses the upstream development unchanged and adds
+  note: Palomar entry PALOMAR-2026-10-15-000013 registers the earlier upstream commit 3a38bfb;
+    the commit used here proves Lau's constant 1/2^2^2^163. Reuses the upstream development
+    unchanged and adds
     the Level library. Level/clock_mninternal.lean adapts the upstream final count to multi-step
     seeds, and Level/Param.lean makes the seed height a parameter.
 status:
@@ -85,8 +87,17 @@ automation:
     models:
     - claude-opus-5-5
     framework: Claude Code through T3 Code
-    tool_setup: Claude agents adapted the multi-step seed construction, designed the van der Corput
-      schedule, wrote the Level library proofs, checked axioms, and prepared this registry package.
+    tool_setup: 'The multi-step seed construction is taken from section 7 of Cinna Davis''s notes:
+      backward Syracuse paths with exponents in disjoint windows of length 2·3^ℓ, validity and the
+      target residue reduced to one congruence modulo 3^(q+r), and a Fourier covering argument
+      with Weyl/van der Corput bounds on the window sums, giving 1/2^2^2^156. Apart from the
+      differencing schedule and the parametrisation needed for Lean, the construction is used as
+      Davis gives it. Claude agents chose the 145-level van der Corput schedule and checked its
+      parameters, made the seed height a parameter of the upstream density chain
+      (Level/Param.lean) and adapted the upstream final count to multi-step seeds
+      (Level/clock_mninternal.lean), wrote all Level library proofs including the step-count
+      bridge and the instantiation from the KorobovThm4Base2 hypothesis, checked axioms, and
+      prepared this registry package.'
   - method: agent
     models:
     - gpt-6.2-astra
