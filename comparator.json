@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Collatz156.positive_density_collatz_reaches_one",
+    "Collatz156.positive_density_collatz_and_collatzAccel_reaches_one",
+    "Collatz156.positive_density_collatz_and_collatzAccel_reaches_one_of_korobov"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

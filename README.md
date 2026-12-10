@@ -1,0 +1,38 @@
+# Explicit positive density for Collatz convergence at $1/2^{2^{2^{156}}}$
+
+Kenny Lau proved, and [Axiom Math formalized](https://github.com/AxiomMath/CollatzPositiveDensity/tree/c2e1f71e5ac8f54292d633cda70d23853c4e2c42), that a positive proportion of integers reach $1$ in logarithmic time under the Collatz map, with the explicit constant $1/2^{2^{2^{163}}}$. This project lowers the constant for target $1$ to $1/2^{2^{2^{156}}}$. We prove that for every $N$, at least
+
+$$\left\lfloor N/2^{2^{2^{156}}}\right\rfloor$$
+
+of the odd $n<N$ reach $1$ within $\lfloor 10.46\log n\rfloor$ Collatz steps and within $\lfloor 3.4881\log n\rfloor$ accelerated Collatz steps. The step bounds and the counting convention are Lau's. The ordinary clock alone follows. A third theorem gives the constant $1/2^{2^{2^{118}}}$ assuming Korobov's 1972 bound for the sums $\sum_{x<P}e(a2^x/3^\alpha)$, stated in the Challenge as the hypothesis `KorobovThm4Base2`.
+
+## Contribution
+
+Lau's chain needs a seed: an odd $M$ in a prescribed residue class modulo $3^{q_*}$, $q_*\approx 2^{162}$, that reaches the target in one backward Syracuse step. The size of the seed sets the tower exponent. We replace it by a seed $s$ backward steps away, with the exponents of the path in disjoint windows of length $2\cdot 3^\ell$. A Fourier covering argument on $\mathbb{Z}/3^n$ shows that every residue class is reached, once the sums of $e(a2^x/3^t)$ over a window are small at every conductor $t$ in the relevant range. Those bounds come from 145 levels of 3-adic van der Corput differencing, starting from the cancellation over a full period of $2$ modulo $3^t$. At $\ell=s=2^{155}$ the seed is below $2^{2^{2^{156}-2}}$, and the rest of Lau's chain, which is reused unchanged, gives the density.
+
+[Cinna Davis's manuscript](https://github.com/1337isnot1337/collatz/blob/4cb67ce4ef9c614cda1f5d560f67f852877a957f/research/lau-density-constants.md) states the same constant in its §7, with a written proof by a closely related argument: multi-step 3-adic seeds, independent blocks of length $2\cdot 3^\ell$ and Weyl differencing. The Lean proof uses its own differencing schedule. The manuscript also states much smaller constants by further methods ($1/2^{2^{2^{113}}}$ on Lau's chain in §10, and down to $1/2^{2^{2^{32}}}$ in its scorecard), as written proofs with exact-arithmetic replay scripts and no Lean proofs. To our knowledge this is the first Lean proof of a constant below $1/2^{2^{2^{163}}}$.
+
+## Read the proof
+
+- [Challenge.lean](Challenge.lean) and [Solution.lean](Solution.lean): the three statements, Lau's definitions, `KorobovThm4Base2` and the proof entry point.
+- [Level/FormA/Elementary.lean](Level/FormA/Elementary.lean): the differencing schedule, the seed height and `density_unconditional`.
+- [Level/FormA/VdC.lean](Level/FormA/VdC.lean): one level of 3-adic van der Corput differencing (`lemmaC`).
+- [Level/FormA/Cover.lean](Level/FormA/Cover.lean), [Path.lean](Level/FormA/Path.lean), [Count.lean](Level/FormA/Count.lean) and [Main.lean](Level/FormA/Main.lean): the covering theorem, the multi-step Syracuse path and the count of admissible exponent tuples.
+- [Level/FormA/Korobov.lean](Level/FormA/Korobov.lean): the conditional route at $1/2^{2^{2^{118}}}$.
+- [Level/Param.lean](Level/Param.lean) and [Level/clock_mninternal.lean](Level/clock_mninternal.lean): Lau's final count with a multi-step seed of parametric height. [Level/Final.lean](Level/Final.lean) also holds an earlier conditional route at $1/2^{2^{353}}$, which the Challenge does not use.
+- [NOTICE](NOTICE) and [provenance/upstream-files.json](provenance/upstream-files.json): the 1039 unchanged upstream files and what was added.
+- [Project metadata](formalization.yaml): sources, authorship and tool use.
+
+## Build
+
+Install [elan](https://github.com/leanprover/elan), then run from the repository root:
+
+```sh
+lake exe cache get
+lake build Challenge Solution
+lake comparator
+```
+
+`lake comparator` needs Linux and [bubblewrap](https://github.com/containers/bubblewrap). `python scripts/check_upstream.py` checks the vendored files against the upstream commit.
+
+Rahil Banthia, with Claude, Codex and Gemini assistance. [Apache-2.0](LICENSE); upstream credit and license are preserved in [NOTICE](NOTICE).

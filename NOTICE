@@ -1,0 +1,32 @@
+Explicit positive density for Collatz convergence at 1/2^2^2^156
+Copyright 2026 Rahil Banthia. Apache License, Version 2.0.
+
+This work builds on Kenny Lau's paper "Explicit positive lower density for the
+Collatz Conjecture" (hexagon:2610.00249) and its Lean formalization by Axiom Math,
+https://github.com/AxiomMath/CollatzPositiveDensity, commit
+c2e1f71e5ac8f54292d633cda70d23853c4e2c42, released under Apache-2.0
+(Copyright (c) 2026 Axiom Math). The upstream license is retained in
+attribution/CollatzPositiveDensity/. No endorsement is implied.
+
+The 1039 files under CollatzPosDens/ are unchanged upstream sources: the import
+closure of the proofs. Their Git blob hashes at the upstream commit are recorded
+in provenance/upstream-files.json and checked by scripts/check_upstream.py.
+The upstream challenge and solution files, the library root CollatzPosDens.lean
+and six modules not imported by the proofs are omitted.
+
+Challenge.lean copies the definitions collatz, ReachWithin and collatzAccel word
+for word from the upstream Challenge/Basic.lean and adapts its t = 1 statements.
+The constant, the conditional statement and KorobovThm4Base2 are new.
+
+Added by Rahil Banthia, with AI assistance as disclosed in formalization.yaml:
+- Level/: the multi-step seed construction, the covering argument on ZMod 3^n,
+  the 3-adic van der Corput levels, the conditional Korobov route and a
+  parametric seed-height version of the upstream density chain (15 files);
+- Challenge.lean, Solution.lean, comparator.json, formalization.yaml, README.md,
+  NOTICE, provenance/, scripts/ and the Palomar workflow.
+
+KorobovThm4Base2 states Theorem 4 of N. M. Korobov, "On the distribution of
+digits in periodic fractions", Mat. Sb. 89(131) (1972), 654-670, as a
+hypothesis. It is not proved here.
+
+Mathlib and its pinned dependencies retain their own licenses.
