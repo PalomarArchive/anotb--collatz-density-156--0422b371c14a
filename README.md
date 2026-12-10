@@ -31,6 +31,6 @@ lake build Challenge Solution
 lake comparator
 ```
 
-`lake comparator` needs Linux and [bubblewrap](https://github.com/containers/bubblewrap). `python scripts/check_upstream.py` checks the vendored files against the upstream commit.
+`lake comparator` needs Linux and [bubblewrap](https://github.com/containers/bubblewrap). `python scripts/check_upstream.py` checks the vendored files against the upstream commit. Locally, at commit `3a7822e`, `lake comparator` passed with Lean's kernel and nanoda, and `lake comparator --paranoid` also passed Lean's paranoid checker and lean4lean; con-leche ran out of memory at an 18 GiB cap.
 
 Rahil Banthia, with assistance from Anthropic's Claude (via Claude Code), OpenAI's GPT (via Codex) and Google's Gemini (via Antigravity). [Apache-2.0](LICENSE); upstream credit and license are preserved in [NOTICE](NOTICE).
