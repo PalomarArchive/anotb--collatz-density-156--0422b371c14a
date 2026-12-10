@@ -104,8 +104,8 @@ fidelity:
 review:
   status: agent-reviewed
   reviewers:
-  - Codex (gpt-6.2-astra)
-  - Gemini (gemini-4-neon)
+  - OpenAI GPT (gpt-6.2-astra, via Codex)
+  - Google Gemini (gemini-4-neon, via Antigravity)
   notes: Both reviewers judged the Lean development sound. Their check files restate the density
     theorem with independently written definitions and confirm it against the Level theorems
     with the standard axioms. This package passed a fresh build, strict Comparator comparison and

@@ -33,4 +33,4 @@ lake comparator
 
 `lake comparator` needs Linux and [bubblewrap](https://github.com/containers/bubblewrap). `python scripts/check_upstream.py` checks the vendored files against the upstream commit.
 
-Rahil Banthia, with Claude, Codex and Gemini assistance. [Apache-2.0](LICENSE); upstream credit and license are preserved in [NOTICE](NOTICE).
+Rahil Banthia, with assistance from Anthropic's Claude (via Claude Code), OpenAI's GPT (via Codex) and Google's Gemini (via Antigravity). [Apache-2.0](LICENSE); upstream credit and license are preserved in [NOTICE](NOTICE).
